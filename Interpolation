@@ -1,0 +1,77 @@
+echo "# Interpolation" >> README.md
+git init
+git add README.md
+git commit -m "first commit"
+git branch -M main
+git remote add origin https://github.com/masonastill/Interpolation.git
+git push -u origin main
+
+clear; close all; clc;
+
+
+x = 1:2:11; %x step
+y = sin(x).*log(x); %function
+for w = 1:51 %length
+    xint(w) = 1+(w-1)*0.2;
+    yint(w) = func_lagrange(xint(w),x,y);
+    zint(w) = sin(xint(w)) .* log(xint(w));
+end
+
+%Plot
+subplot(1,2,1)
+plot(xint,yint,xint,zint,'r--')
+hold on
+scatter(x,y,25)
+ypie = func_lagrange(pi,x,y);
+yeee = func_lagrange(exp(1),x,y);
+ytwopi = func_lagrange(2*pi,x,y);
+scatter([pi,exp(1),2*pi],[ypie,yeee,ytwopi],150)
+text(pi+0.6,ypie,'f(\pi)')
+text(exp(1)+0.6,yeee,'f(e)')
+text(2*pi+0.6,ytwopi,'f(2\pi)')
+xlabel('x axis for 6 Interpolation Points')
+ylabel('sin(x)ln(x)')
+title('Function and fit, Lagrange P')
+
+
+x = 1:1:11; %From 1 to 11 step size 1
+y = sin(x).*log(x); %funciton
+for w = 1:51 %length
+    xint(w) = 1+(w-1)*0.2;
+    yint(w) = func_lagrange(xint(w),x,y);
+    zint(w) = sin(xint(w)).*log(xint(w));
+end
+
+%Plot
+subplot(1,2,2)
+plot(xint,yint,xint,zint,'r--')
+hold on
+scatter(x,y,25)
+ypie = func_lagrange(pi,x,y);
+yeee = func_lagrange(exp(1),x,y);
+ytwopi = func_lagrange(2*pi,x,y);
+scatter([pi,exp(1),2*pi],[ypie,yeee,ytwopi],150)
+text(pi+0.6,ypie,'f(\pi)')
+text(exp(1)+0.6,yeee,'f(e)')
+text(2*pi+0.6,ytwopi,'f(2\pi)')
+xlabel('x axis for 11 Interpolation Points')
+ylabel('sin(x)ln(x)')
+title('Function and fit, Lagrange P')
+
+
+function fx = func_lagrange(xpt,x,y)
+n = length(x);
+sum = 0;
+for m = 1:n
+  term = 1;
+  for k = 1:n
+    if k ~= m
+      term = term * (xpt - x(k)) / (x(m) - x(k));
+    end
+  end
+  term = term * y(m);
+  sum = sum + term;
+end
+fx = sum;
+end
+
